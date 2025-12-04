@@ -1,0 +1,17 @@
+services:
+  frontend:
+    build:
+      context: ./contract-analyzer-client
+      dockerfile: Dockerfile
+    ports:
+      - "5013:80"
+    environment:
+      - VITE_API_URL=http://localhost:5012
+    depends_on:
+      - backend
+  backend:
+    build:
+      context: ./contract-reader
+      dockerfile: Dockerfile
+    ports:
+      - "5012:8000"
